@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مندوب البصرة</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f5c52"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="An Arabic mobile app for a medical representative. It lists doctors, records visits and pharmacy orders, and shows follow-ups that are due.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#10231f;--mute:#5c706b;--line:#dde6e3;--brand:#0f5c52;--on:#fff;--soft:#e3f0ec;--warn:#a65b00;--warnbg:#fdf0dc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1514;--card:#16211f;--ink:#e8f1ee;--mute:#93a8a2;--line:#263532;--brand:#5cc7b2;--on:#06231e;--soft:#17332e;--warn:#f0b45a;--warnbg:#3a2a10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1514;--card:#16211f;--ink:#e8f1ee;--mute:#93a8a2;--line:#263532;--brand:#5cc7b2;--on:#06231e;--soft:#17332e;--warn:#f0b45a;--warnbg:#3a2a10;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:24px;margin:4px 0 12px}h2{font-size:16px;margin:22px 0 8px}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;text-align:start;color:inherit;font:inherit}
+button.card{cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.mute{color:var(--mute);font-size:13px}.en{direction:ltr;unicode-bidi:isolate;text-align:start}
+.tag{font-size:12px;border-radius:20px;padding:1px 10px;background:var(--soft);color:var(--brand)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats b{display:block;font-size:24px;color:var(--brand);font-variant-numeric:tabular-nums}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+label{display:block;margin:12px 0 4px;font-weight:500;font-size:14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;background:var(--brand);color:var(--on);cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--brand)}.wide{width:100%;margin-top:14px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:20px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:1;max-width:160px;background:none;border:0;font:inherit;color:var(--mute);padding:14px 4px;cursor:pointer}
+nav button[aria-current="page"]{color:var(--brand);font-weight:700;box-shadow:inset 0 3px var(--brand)}
+a{color:var(--brand)}:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.hero{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#0f5c52,#14806f);color:#fff;border-radius:18px;padding:14px 16px;margin:0 0 14px;overflow:hidden}
+.hero h1{margin:0;font-size:22px}.hero .ico{font-size:40px;animation:float 3s ease-in-out infinite}.hero small{opacity:.85}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--soft);flex:none}
+.av.big{width:84px;height:84px;font-size:44px;margin:0 auto 8px;animation:pop .5s}
+.grow{flex:1;min-width:0}
+button.card{transition:transform .15s}button.card:active,.chip:active,.btn:active{transform:scale(.96)}
+.enter>*{animation:rise .35s both}.enter>*:nth-child(2){animation-delay:.04s}.enter>*:nth-child(3){animation-delay:.08s}.enter>*:nth-child(4){animation-delay:.12s}.enter>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes pop{from{transform:scale(.4)}}@keyframes float{50%{transform:translateY(-6px) rotate(-5deg)}}@keyframes grow{from{width:0}}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 12px 12px;margin:12px 0}legend{font-weight:700;padding:0 6px}
+nav button span{display:block;font-size:21px;line-height:1.3;transition:transform .2s}nav button[aria-current="page"] span{transform:scale(1.25)}nav button{padding:8px 4px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tiles .card{margin:0}.tiles b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none;animation:pop .6s}
+.donut i{width:80px;height:80px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.track{background:var(--soft);border-radius:6px;height:12px;overflow:hidden}.fill{height:100%;border-radius:4px;animation:grow .7s}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--good:#1a9e4b;--bad:#d64545;--pend:#e0920a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
+#toast{position:fixed;bottom:90px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:20px;animation:pop .3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.area{cursor:pointer}.area b{font-size:17px!important}.area span{font-size:12px;color:var(--mute)}.area.has{border:2px solid var(--brand);background:var(--soft)}
+a.btn{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.map{position:relative;height:440px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--mbg);direction:ltr;box-shadow:0 8px 24px #0000001a;margin:6px 0}
+.map svg:not(.ic){width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.m-water{fill:var(--mwater);stroke:none}.m-river,.m-minor,.m-mid,.m-major{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.m-river{stroke:var(--mwater);stroke-width:2}.m-minor{stroke:var(--mminor);stroke-width:1}.m-mid{stroke:var(--mroad);stroke-width:2}.m-major{stroke:var(--mmajor);stroke-width:3}
+.m-area,.m-place{paint-order:stroke;stroke:var(--mbg);fill:var(--mute);font-family:inherit;direction:rtl;cursor:pointer}.m-area{font-weight:700;fill:var(--ink)}.m-area.has{fill:var(--brand)}
+.m-pin{cursor:pointer}.m-pin path{fill:var(--brand);stroke:var(--card);stroke-width:2}.m-pin .m-dot{fill:var(--card)}.m-pin text{fill:var(--brand);font-weight:700}.m-pin.new path{fill:#d64545}
+.zoom{position:absolute;top:10px;left:10px;display:grid;gap:6px}.zoom button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.osm{position:absolute;bottom:4px;right:8px;font-size:10px;color:var(--mute)}
+.av{color:hsl(var(--h) 65% 36%);background:linear-gradient(145deg,hsl(var(--h) 70% 94%),hsl(var(--h) 60% 84%));border-radius:14px}.av.big{display:grid;border-radius:26px}
+.hero{box-shadow:0 10px 24px #0f5c5240}.hero .ico{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#ffffff26}
+.card{box-shadow:0 2px 10px #0000000a;border-radius:16px}nav button span{display:grid;place-items:center}
+:root{--mbg:#eef1ee;--mwater:#a9d3ee;--mminor:#d3d9d5;--mroad:#b9c4bf;--mmajor:#e0a84e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mbg:#121c1a;--mwater:#1f4763;--mminor:#253330;--mroad:#3a4c47;--mmajor:#8a6a32}.av{filter:brightness(.85)}}
+:root[data-theme="dark"]{--mbg:#121c1a;--mwater:#1f4763;--mminor:#253330;--mroad:#3a4c47;--mmajor:#8a6a32}
+#nav{padding-bottom:env(safe-area-inset-bottom)}main{padding-top:calc(16px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<main id="app"><p class="mute">جاري التحميل…</p></main>
+<nav id="nav"></nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const PRODUCTS={"Good Night":19000,"ControlHep":30000,"VitaWomen":20000,"Digest":28000,"Other":0};
+const OUT={"Interested":"مهتم","Needs follow-up":"يحتاج متابعة","Started prescribing":"بدأ يكتب","Declined":"رافض","No contact":"ما شفته","Pharmacy order":"طلبية"};
+const DEL={"Pending":"قيد التسليم","Delivered":"تم التسليم","Cancelled":"ملغية"};
+const SPEC={"Gynecology":["النسائية",""],"IM":["الباطنية",""],"Pediatrics":["الأطفال",""],"General Surgery":["الجراحة العامة",""],"ENT":["الأنف والأذن",""],"Family Medicine":["طب الأسرة",""],"Dermatology":["الجلدية",""],"Neurology":["الأعصاب",""],"Orthopedics":["الكسور",""],"Ophthalmology":["العيون",""],"Psychiatry":["النفسية",""],"Rheumatology":["المفاصل",""],"Gastroenterology":["الجهاز الهضمي",""],"Endocrinology":["الغدد",""],"Plastic surgery":["التجميل",""],"Other":["أخرى",""]};
+const sp=x=>SPEC[x]||[x||"—",""];
+const AR={"Continuation":"متابعة","Advance":"متوفر بالصيدلية","Both":"الطبيب والصيدلية","Doctor":"الطبيب","Pharmacy":"الصيدلية","Not started":"ما بدأ","Considering":"يفكر","Started":"بدأ","Regular":"مستمر","Scientific":"علمي","Dealer":"تجاري","Local Event":"مؤتمر محلي","International Event":"مؤتمر دولي","Gift":"هدية","Cash":"نقدي","3-5pm":"3–5 العصر","5-7pm":"5–7 المسا","7-9pm":"7–9 المسا","9-11pm":"9–11 بالليل"};
+const ar=x=>AR[x]||x;
+const PLACES=["عيادات الحسن الطبية","مجمع العباس الطبي","عيادات التميم الطبية","مستشفى الفيحاء","مستشفى البصرة العام","مجمع الديرة الطبي","مجمع الغدير","مجمع موسى الكاظم","مجمع المستطيل","عيادة خاصة","صيدلية"];
+const AREAS={"Al-Ashar":["العشار"],"Al-Buradiyah":["البراضعية"],"Abbasia":["العباسية"],"Buraiha":["البريهة"],"Hayaniyah":["الحيانية"],"Al-Jazeera":["الجزائر"],"Al-Maqal":["المعقل"],"Khamis Meel":["خمسة ميل"],"Al-Zubair":["الزبير"],"Abu Al-Khaseeb":["أبو الخصيب"],"Karma":["كرمة علي"],"Tanuma":["التنومة"],"Al-Qurna":["القرنة"],"Al-Madinah":["المدينة"]};
+const areaName=a=>AREAS[a]?AREAS[a][0]:a||"—";
+const inArea=a=>data.doctors.filter(d=>d.area===a);
+const G="https://www.google.com/maps/";
+const coords=u=>{const m=/(?:query=|destination=|q=|@)(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/.exec(u||"");return m?m[1]+","+m[2]:""};
+const link=(href,label,cls)=>h("a",{class:cls||"btn",href,target:"_blank",rel:"noopener"},label);
+function directions(d){const c=coords(d.maps);if(c)return link(G+"dir/?api=1&destination="+c,"وجّهني للموقع");if(/^https:\/\//.test(d.maps||""))return link(d.maps,"افتح الموقع بالخرائط");const q=d.hospital||d.pharmacy;return q?link(G+"search/?api=1&query="+encodeURIComponent(q+" البصرة"),"دوّر على المكان بالخرائط","btn alt"):null}
+function places(pool){const m=new Map();for(const d of pool){const c=coords(d.maps);if(!c)continue;const p=m.get(c)||{name:d.hospital||d.ar||d.name,docs:[]};if(d.hospital&&d.hospital.length<p.name.length)p.name=d.hospital;p.docs.push(d);m.set(c,p)}return[...m]}
+function placesBlock(pool){const list=places(pool);if(!list.length)return null;const known=list.reduce((n,[,p])=>n+p.docs.length,0);
+return h("div",{},h("h2",{},"مواقع الأطباء"),h("p",{class:"mute"},"موقع "+known+" من "+pool.length+" طبيب معروف."),list.map(([c,p])=>h("div",{class:"card"},h("b",{},""+p.name),h("div",{class:"row",style:"margin-top:6px"},p.docs.map(d=>h("button",{class:"chip",onclick:()=>go({tab:"doctors",id:d.id})},sp(d.spec)[1]+" "+(d.ar||d.name)))),link(G+"dir/?api=1&destination="+c,"وجّهني"))),list.length>1?link(G+"dir/?api=1&destination="+list[list.length-1][0]+"&waypoints="+list.slice(0,-1).map(x=>x[0]).join("%7C"),"مسار يمر بكل المواقع","btn alt"):null)}
+const data={doctors:[],visits:[],orders:[]},ready={};
+let db=null,view={tab:"today"},q="",spec="",err="";
+const app=document.getElementById("app");
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k.startsWith("on"))e[k]=v;else if(v!=null&&v!==false)e.setAttribute(k,v)}for(const k of kids.flat(Infinity))if(k!=null&&k!==false&&k!=="")e.append(k);return e}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const money=n=>Number(n||0).toLocaleString("en-US");
+const doc=id=>data.doctors.find(d=>d.id===id);
+const visitsOf=id=>data.visits.filter(v=>v.doctorId===id).sort((a,b)=>b.date.localeCompare(a.date));
+const go=v=>{view=v;err="";render();app.classList.remove("enter");void app.offsetWidth;app.classList.add("enter");scrollTo(0,0)};
+const toast=m=>{const t=h("div",{id:"toast",role:"status"},m);document.body.append(t);setTimeout(()=>t.remove(),2200)};
+const hero=(ico,title,sub)=>h("div",{class:"hero"},h("span",{class:"ico"},icon(ico,30)),h("div",{},h("h1",{},title),sub?h("small",{},sub):null));
+const name=d=>h("div",{},h("b",{},d.ar||d.name),d.ar?h("div",{class:"mute en"},d.name):null);
+/* icons: 24px stroke drawings */
+const ICONS={home:"M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6",map:"M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14",users:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 010 7.5M18 15c2.5.6 4 2.7 4 6",box:"M12 3l9 5v8l-9 5-9-5V8l9-5zM3 8l9 5 9-5M12 13v8",nav:"M3 11l18-8-8 18-2-8-8-2z",pin:"M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z",plus:"M12 5v14M5 12h14",minus:"M5 12h14",target:"M12 19a7 7 0 100-14 7 7 0 000 14zM12 2v3M12 19v3M2 12h3M19 12h3",
+"Gynecology":"M12 14a5.500 5.500 0 100-11 5.500 5.500 0 000 11zM12 14v8M9 19h6","IM":"M6 3v6a4 4 0 008 0V3M10 13v2a5 5 0 0010 0v-1M20 14a2 2 0 100-4 2 2 0 000 4z","Pediatrics":"M12 21a9 9 0 100-18 9 9 0 000 18zM9 10h.01M15 10h.01M8.500 15c2 2 5 2 7 0","General Surgery":"M20 3c-6 2-10 7-12 11l3 2c4-3 8-8 9-13zM8 14l-5 7","ENT":"M7 9a5 5 0 0110 0c0 4-4 4-4 8a3 3 0 01-6 0M10 10a2 2 0 014 0","Family Medicine":"M12 20S4 15 4 9a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11z","Dermatology":"M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6zM19 16v5M16.500 18.500h5","Neurology":"M12 5a4 4 0 00-7 3 4 4 0 00-1 7 4 4 0 008 3V5zM12 5a4 4 0 017 3 4 4 0 011 7 4 4 0 01-8 3","Orthopedics":"M15 3a3 3 0 012 4 3 3 0 01-1 6l-6 6a3 3 0 01-4 2 3 3 0 01-2-4 3 3 0 011-6l6-6a3 3 0 014-2z","Ophthalmology":"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z",other:"M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"};
+const NS="http://www.w3.org/2000/svg";
+function S(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
+function icon(n,size){const s=S("svg",{viewBox:"0 0 24 24",width:size||22,height:size||22,fill:"none",stroke:"currentColor","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",class:"ic"});s.append(S("path",{d:ICONS[n]||ICONS.other}));return s}
+const HUE={"Gynecology":330,"IM":200,"Pediatrics":35,"General Surgery":0,"ENT":265,"Family Medicine":145,"Dermatology":20,"Neurology":285,"Orthopedics":175,"Ophthalmology":220};
+function avatar(spec,big){return h("span",{class:big?"av big":"av",style:"--h:"+(HUE[spec]??160)},icon(spec,big?40:22))}
+/* real map drawn from OpenStreetMap data */
+const AREA_GEO={"Hayaniyah":[47.7769,30.4976],"Al-Maqal":[47.7804,30.5565],"Al-Ashar":[47.8344,30.5219],"Tanuma":[47.8608,30.5271],"Abu Al-Khaseeb":[47.9758,30.4475],"Al-Buradiyah":[47.8495,30.5023],"Khamis Meel":[47.7646,30.5486],"Al-Zubair":[47.705,30.386]};
+const K=Math.cos(30.45*Math.PI/180),proj=(lng,lat)=>[(lng-47.65)*1e5*K,27000-(lat-30.35)*1e5],unproj=(x,y)=>[(27000-y)/1e5+30.35,x/K/1e5+47.65];
+let geo=null,geoWait=null,cam={x:47.80,y:30.50,w:9000};
+const loadGeo=()=>geoWait||(geoWait=fetch("basra.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>geo=j).catch(e=>{geoWait=null;throw e}));
+function basemap(){const g=S("g",{});const path=(lines,cls,close)=>{let d="";for(const l of lines){for(let i=0;i<l.length;i+=2)d+=(i?"L":"M")+Math.round(l[i]*K)+" "+(27000-l[i+1]);if(close)d+="Z"}g.append(S("path",{d,class:cls,"vector-effect":"non-scaling-stroke"}))};
+path(geo.water,"m-water",true);path(geo.river,"m-river");path(geo.minor,"m-minor");path(geo.mid,"m-mid");path(geo.major,"m-major");return g}
+/* o: {marks:[{lng,lat,label,onclick}], areas:bool, pick:(lat,lng)=>, start:[lng,lat,w]} */
+function makeMap(o){const box=h("div",{class:"map"},h("p",{class:"mute",style:"padding:16px"},"جاري رسم الخارطة…"));
+loadGeo().then(()=>{const svg=S("svg",{role:"img","aria-label":"خارطة البصرة"}),over=S("g",{}),tiles=S("g",{});let me=null,live=true;svg.append(basemap(),tiles,over);
+const c=o.start?{x:o.start[0],y:o.start[1],w:o.start[2]}:{...cam};let[cx,cy]=proj(c.x,c.y),w=c.w,picked=null;
+const size=()=>{const r=svg.getBoundingClientRect();return{w:r.width||360,h:r.height||420,l:r.left,t:r.top}};
+function draw(){const s=size(),u=w/s.w,hh=u*s.h;svg.setAttribute("viewBox",(cx-w/2)+" "+(cy-hh/2)+" "+w+" "+hh);if(!o.start){const[la,ln]=unproj(cx,cy);cam={x:ln,y:la,w}}
+over.replaceChildren();tiles.replaceChildren();if(live&&navigator.onLine){const z=Math.max(11,Math.min(18,Math.round(Math.log2(360*1e5*K*s.w/(w*256))))),n=2**z,tx=l=>Math.floor((l+180)/360*n),ty=a=>{const r=a*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)},lon=x=>x/n*360-180,lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;const[a1,o1]=unproj(cx-w/2,cy-hh/2),[a2,o2]=unproj(cx+w/2,cy+hh/2);for(let x=tx(o1);x<=tx(o2);x++)for(let y=ty(a1);y<=ty(a2);y++){const[x0,y0]=proj(lon(x),lat(y)),[x1,y1]=proj(lon(x+1),lat(y+1));tiles.append(S("image",{href:"https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png",x:x0,y:y0,width:x1-x0+u*.5,height:y1-y0+u*.5,preserveAspectRatio:"none"}))}}
+if(me){const[mx,my]=proj(me[1],me[0]);over.append(S("circle",{cx:mx,cy:my,r:8*u,fill:"#257de0",stroke:"#fff","stroke-width":3*u}))}const used=[];const text=(x,y,str,cls,fs,onclick)=>{const half=str.length*fs*.3*u,box=[x-half,y-fs*u,x+half,y+fs*.4*u];if(used.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]))return;used.push(box);const t=S("text",{x,y,class:cls,"font-size":fs*u,"stroke-width":3.500*u,"text-anchor":"middle"});t.textContent=str;if(onclick)t.addEventListener("click",onclick);over.append(t)};
+if(o.areas)for(const[k,p]of Object.entries(AREA_GEO)){const[x,y]=proj(...p),n=inArea(k).length;text(x,y,AREAS[k][0]+(n?" · "+n:""),n?"m-area has":"m-area",15,()=>go({tab:"doctors",area:k}))}
+if(u<14)for(const[n,px,py]of geo.places)text(px*K,27000-py,n,"m-place",11);
+const pin=(x,y,label,onclick,cls)=>{const g=S("g",{transform:"translate("+x+" "+y+") scale("+u+")",class:cls||"m-pin"});g.append(S("path",{d:"M0 0C-4-8-13-13-13-22a13 13 0 1126 0C13-13 4-8 0 0z"}),S("circle",{cx:0,cy:-22,r:8,class:"m-dot"}));if(label){const t=S("text",{x:0,y:-18,"text-anchor":"middle","font-size":11});t.textContent=label;g.append(t)}if(onclick)g.addEventListener("click",onclick);over.append(g)};
+const groups=[];for(const m of o.marks||[]){const[x,y]=proj(m.lng,m.lat),g=groups.find(g=>Math.hypot(g.x-x,g.y-y)<28*u);if(g)g.m.push(m);else groups.push({x,y,m:[m]})}
+for(const g of groups){const n=g.m.reduce((a,m)=>a+(m.n||0),0);pin(g.x,g.y,n?String(n):"",o.onMarks?e=>{e.stopPropagation();o.onMarks(g.m)}:null)}
+if(picked)pin(...picked,"",null,"m-pin new")}
+const zoom=(f,sx,sy)=>{const s=size(),u=w/s.w,nw=Math.min(36000,Math.max(500,w*f)),k=nw/w;const ax=cx+((sx??s.w/2)-s.w/2)*u,ay=cy+((sy??s.h/2)-s.h/2)*u;cx=ax+(cx-ax)*k;cy=ay+(cy-ay)*k;w=nw;draw()};
+const pts=new Map();let moved=0,gap=0;
+svg.addEventListener("pointerdown",e=>{if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY])});
+svg.addEventListener("pointermove",e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){const u=w/size().w;cx-=dx*u;cy-=dy*u;draw()}}else{const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),s=size();moved=99;if(gap&&d)zoom(gap/d,(a[0]+b[0])/2-s.l,(a[1]+b[1])/2-s.t);gap=d}});
+const end=e=>{pts.delete(e.pointerId);gap=0};svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);svg.addEventListener("pointerleave",end);
+svg.addEventListener("click",e=>{if(moved>6){e.stopPropagation();return}if(!o.pick)return;const s=size(),u=w/s.w;picked=[cx+(e.clientX-s.l-s.w/2)*u,cy+(e.clientY-s.t-s.h/2)*u];draw();const[lat,lng]=unproj(...picked);o.pick(lat.toFixed(6),lng.toFixed(6))});
+svg.addEventListener("click",e=>{if(moved>6)e.stopPropagation()},true);
+const btn=(ic,label,fn)=>h("button",{type:"button","aria-label":label,title:label,onclick:fn},icon(ic,20));
+const locate=()=>{if(!navigator.geolocation){toast("الجهاز ما يدعم تحديد الموقع");return}navigator.geolocation.getCurrentPosition(p=>{const{latitude:la,longitude:ln}=p.coords;me=[la,ln];[cx,cy]=proj(ln,la);w=1200;if(o.pick){picked=[cx,cy];o.pick(la.toFixed(6),ln.toFixed(6))}draw()},()=>toast("ما گدرت أحدد موقعك. فعّل صلاحية الموقع."),{enableHighAccuracy:true,timeout:15000})};
+box.replaceChildren(svg,h("div",{class:"zoom"},btn("plus","تكبير",()=>zoom(.6)),btn("minus","تصغير",()=>zoom(1.65)),btn("nav","موقعي",locate),btn("map","خريطة حية / مرسومة",()=>{live=!live;draw()}),btn("target","وسط البصرة",()=>{[cx,cy]=proj(47.80,30.50);w=9000;draw()})),h("small",{class:"osm"},"© OpenStreetMap contributors"));
+requestAnimationFrame(draw)}).catch(()=>box.replaceChildren(h("p",{style:"padding:16px"},"الخارطة ما تحملت. تأكد من الإنترنت وافتح الصفحة من جديد.")));
+return box}
+/* tap-to-place picker used by the forms and the doctor profile */
+const pinUrl=(la,ln)=>"https://www.google.com/maps/search/?api=1&query="+la+","+ln;
+function picker(current,areaKey,onPick){const c=coords(current),g=AREA_GEO[areaKey];const start=c?[+c.split(",")[1],+c.split(",")[0],2200]:g?[...g,3500]:[47.80,30.50,9000];const note=h("p",{class:"mute"},"قرّب الخارطة ودوس على مكان العيادة.");
+return h("div",{},makeMap({start,marks:c?[{lng:start[0],lat:start[1]}]:[],pick:(la,ln)=>{note.textContent="انحط الدبوس: "+la+", "+ln;onPick(pinUrl(la,ln))}}),note)}
+function mapView(){const list=places(data.doctors),sheet=h("div",{});
+const show=ms=>sheet.replaceChildren(...ms.map(({c,p})=>h("div",{class:"card"},h("b",{},p.name),p.docs.map(d=>docCard(d)),link(G+"dir/?api=1&destination="+c,"وجّهني"))));
+const marks=list.map(([c,p])=>{const[la,ln]=c.split(",").map(Number);return{lat:la,lng:ln,n:p.docs.length,c,p}});
+const known=list.reduce((n,[,p])=>n+p.docs.length,0),keys=Object.keys(AREAS).sort((a,b)=>inArea(b).length-inArea(a).length);
+return [hero("map","خارطة البصرة",known+" من "+data.doctors.length+" طبيب محدد موقعه"),makeMap({marks,areas:true,onMarks:show}),sheet,h("h2",{},"المناطق"),h("div",{class:"tiles"},keys.map(k=>{const n=inArea(k).length;return h("button",{class:n?"card area has":"card area",onclick:()=>{q="";spec="";go({tab:"doctors",area:k})}},h("b",{},AREAS[k][0]),h("span",{},n?n+" طبيب":"ماكو أطباء بعد"))}))]}
+function pickView(){const d=doc(view.id);if(!d)return mapView();let url="";const save_=h("button",{class:"btn wide",type:"button",onclick:async()=>{if(!url){toast("دوس على الخارطة أول");return}const{id,...old}=d;if(await save("doctors",id,{...old,maps:url,locVerified:today()})){toast("انحفظ الموقع");go({tab:"doctors",id})}}},"أكّد وحفظ الموقع");
+return [h("button",{class:"chip",onclick:()=>go({tab:"doctors",id:d.id})},"رجوع"),h("h1",{},"موقع "+(d.ar||d.name)),picker(d.maps,d.area,u=>url=u),save_]}
+function docCard(d,extra){return h("button",{class:"card",onclick:()=>go({tab:"doctors",id:d.id})},h("div",{class:"row",style:"flex-wrap:nowrap"},avatar(d.spec),h("div",{class:"grow"},name(d),h("div",{class:"row mute"},h("span",{},sp(d.spec)[0]),d.status?h("span",{class:"tag"},ar(d.status)):null,extra)),d.cls?h("span",{class:"tag"},d.cls):null))}
+function visitCard(v){const d=doc(v.doctorId);const line=(i,l,t)=>t?h("p",{},h("b",{},l+": "),h("span",{dir:"auto"},t)):null;const list=x=>(x||[]).join("، ");return h("div",{class:"card"},h("div",{class:"row between"},h("b",{},v.who),h("span",{class:"mute"},v.date)),h("div",{class:"row"},h("span",{class:"tag"},OUT[v.outcome]||v.outcome),(v.products||[]).map(p=>h("span",{class:"tag"},p))),v.place||v.visitTime?h("div",{class:"mute"},""+[v.place,v.visitTime].filter(Boolean).join(" · ")):null,v.callType||v.interest?h("div",{class:"mute"},[v.contact,v.callType,v.interest&&"الاهتمام: "+v.interest].filter(Boolean).join(" · ")):null,line("","شنو صار",v.discussion),line("","الاعتراض",[list(v.objections),v.objection].filter(Boolean).join(" — ")),line("","انطيته",list(v.given)),line("","الصيدلية",[v.pharmacy,v.stock].filter(Boolean).join(" · ")),line("","الخطوة الجاية",[list(v.actions),v.next].filter(Boolean).join(" — ")),v.follow?h("div",{class:"mute"},"المتابعة: "+v.follow):null,/^https:\/\//.test(v.maps||"")?h("a",{href:v.maps,target:"_blank",rel:"noopener"},"الموقع بالخرائط"):null,d&&view.id!==d.id?h("div",{},h("button",{class:"chip",onclick:()=>go({tab:"doctors",id:d.id})},"ملف الطبيب")):null)}
+function followUps(){const latest=new Map();for(const v of [...data.visits].sort((a,b)=>a.date.localeCompare(b.date)))latest.set(v.doctorId||v.who,v);return [...latest.values()].filter(v=>v.follow).sort((a,b)=>a.follow.localeCompare(b.follow))}
+async function save(col,id,obj){try{const c=db.collection(col);await (id?c.doc(id):c.doc("n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6))).set(obj);return true}catch(e){err="ما انحفظ. تأكد من الإنترنت وحاول مرة ثانية.";const p=document.getElementById("err");if(p)p.textContent=err;else toast(err);return false}}
+function field(label,id,el){el.id=id;return [h("label",{for:id},label),el]}
+function input(v,type){const e=h("input",{type:type||"text"});e.value=v??"";return e}
+function select(opts,v,blank){const s=h("select",{},blank!=null?h("option",{value:""},blank):null,opts.map(o=>Array.isArray(o)?h("option",{value:o[0]},o[1]):h("option",{value:o},o)));s.value=v??"";return s}
+function form(title,kids,submit){const b=h("button",{class:"btn wide",type:"submit"},"حفظ");return [h("button",{class:"chip",onclick:()=>go(view.back||{tab:"today"})},"رجوع"),h("h1",{},title),h("form",{onsubmit:async e=>{e.preventDefault();b.disabled=true;if(!await submit())b.disabled=false}},kids,b,h("p",{id:"err",class:"tag warn",role:"alert"},err))]}
+function pills(list,o={}){const set=new Set(o.value?[].concat(o.value):[]);const box=h("div",{class:"row"});const paint=()=>[...box.children].forEach((c,i)=>c.setAttribute("aria-pressed",set.has(list[i][0])));for(const[val,lab]of list)box.append(h("button",{type:"button",class:"chip",onclick:()=>{if(set.has(val))set.delete(val);else{if(!o.multi)set.clear();set.add(val)}paint();o.on&&o.on([...set][0])}},lab));paint();return{el:box,all:()=>[...set],one:()=>[...set][0]||""}}
+const same=a=>a.map(x=>[x,x]);
+const group=(title,...kids)=>h("fieldset",{},h("legend",{},title),kids);
+function mapToggle(cur,area,on){const box=h("div",{});const b=h("button",{type:"button",class:"btn alt wide",onclick:()=>{box.replaceChildren(picker(cur(),area,on))}},"حدد على الخارطة");box.append(b);return box}
+function visitForm(){const d=doc(view.doctorId);
+const who=input(d?d.ar||d.name:""),date=input(today(),"date"),time=input("","time"),maps=input("","url"),place=input(d?d.hospital:""),dis=h("textarea",{rows:5,placeholder:"اكتب بالتفصيل شنو صار وشنو گال الطبيب…"}),obj=input(),next=input(),follow=input("","date"),ph=input(d?d.pharmacy:"");who.required=date.required=true;maps.placeholder="الصق رابط خرائط گوگل";
+const contact=pills(same(["طبيب","صيدلية","الاثنين"]),{value:d?"طبيب":""}),places=pills(same(PLACES),{on:v=>{if(v)place.value=v}}),call=pills(same(["أول زيارة","زيارة ثانية","سريعة","تعريفية"])),prod=pills(same(Object.keys(PRODUCTS)),{multi:true}),out=pills(Object.entries(OUT)),interest=pills(same(["عالي","متوسط","قليل"])),objs=pills(same(["السعر","عنده بديل","المرضى حوامل","ما يكتب هذا النوع","الطلب قليل","ما متوفر بالصيدلية","مشغول"]),{multi:true}),given=pills(same(["بروشور","سامبل","هدية","ما انطيت شي"]),{multi:true}),stock=pills(same(["متوفر","غير متوفر","طلبوه","ننتظر"])),acts=pills(same(["أرجع أزوره","أجيب بروشور","أجيب سامبل","أتابع الصيدلية","أرجع ويا المشرف","أرسل واتساب"]),{multi:true});
+const quick=pills([[1,"باچر"],[3,"بعد 3 أيام"],[7,"بعد أسبوع"],[14,"بعد أسبوعين"],[30,"بعد شهر"]],{on:n=>{if(n){const x=new Date(today()+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);follow.value=x.toISOString().slice(0,10)}}});
+const phones=h("datalist",{id:"phl"},[...new Set(data.doctors.map(x=>x.pharmacy).filter(Boolean))].map(x=>h("option",{value:x})));ph.setAttribute("list","phl");
+return form("زيارة جديدة",[group("منو زرت",contact.el,field("اسم الطبيب أو الصيدلية","who",who),field("التاريخ","date",date),field("الوقت","time",time),h("label",{},"نوع الزيارة"),call.el),group("الموقع",places.el,field("المكان","place",place),mapToggle(()=>maps.value||d?.maps||"",d?d.area:"Hayaniyah",u=>maps.value=u),field("رابط الموقع","maps",maps)),group("المنتجات",prod.el),group("النتيجة",out.el,h("label",{},"مستوى الاهتمام"),interest.el),group("شنو صار",dis),group("الاعتراضات",objs.el,field("تفاصيل أكثر","obj",obj)),group("شنو انطيته",given.el),group("الصيدلية",field("اسم الصيدلية","ph",ph),phones,h("label",{},"توفر المنتج"),stock.el),group("الخطوة الجاية",acts.el,field("تفاصيل","next",next),h("label",{},"متى ترجع"),quick.el,field("تاريخ المتابعة","follow",follow))],async()=>{if(!out.one()){err="اختار النتيجة أول.";document.getElementById("err").textContent=err;return false}
+const ok=await save("visits",null,{date:date.value,visitTime:time.value,who:who.value.trim(),doctorId:d?d.id:"",contact:contact.one(),callType:call.one(),place:place.value.trim(),maps:maps.value.trim(),products:prod.all(),outcome:out.one(),interest:interest.one(),discussion:dis.value.trim(),objections:objs.all(),objection:obj.value.trim(),given:given.all(),pharmacy:ph.value.trim(),stock:stock.one(),actions:acts.all(),next:next.value.trim(),follow:follow.value,area:d?d.area:"Hayaniyah"});if(ok){toast("انحفظت الزيارة");if(out.one()==="Pharmacy order")go({tab:"order",pharmacy:ph.value.trim()||who.value.trim(),back:{tab:"orders"}});else go(view.back)}return ok})}
+function orderForm(){const ph=input(view.pharmacy||""),qty=input(5,"number"),price=input(PRODUCTS["Good Night"],"number"),bonusOther=input(),pn=input(),date=input(today(),"date"),total=h("p",{},h("b",{}));ph.required=qty.required=price.required=date.required=true;qty.min=1;price.min=0;bonusOther.placeholder="مثلاً: علبة مجانية على كل 10";
+const calc=()=>total.firstChild.textContent="المجموع: "+money(qty.value*price.value)+" د.ع";qty.oninput=price.oninput=calc;
+const item=pills(same(Object.keys(PRODUCTS)),{value:"Good Night",on:v=>{price.value=PRODUCTS[v]||"";calc()}}),q=pills([5,10,15,20,50].map(n=>[n,String(n)]),{value:5,on:n=>{if(n){qty.value=n;calc()}}}),bonus=pills(same(["بدون","10%","20%","30%","50%"])),store=pills(same(["Sawa","Sayada","Other"]),{value:"Sawa"}),status=pills(Object.entries(DEL),{value:"Pending"});calc();
+return form("طلبية جديدة",[group("الصيدلية",field("اسم الصيدلية","ph",ph),field("اسم الصيدلاني","pn",pn)),group("المنتج والكمية",item.el,h("label",{},"كمية سريعة"),q.el,field("الكمية","qty",qty),field("سعر الوحدة","price",price),total),group("البونص",bonus.el,field("بونص ثاني أو ملاحظة","bonus",bonusOther)),group("المذخر والتسليم",store.el,h("label",{},"حالة التسليم"),status.el,field("التاريخ","date",date))],async()=>{if(!item.one()){err="اختار المنتج.";document.getElementById("err").textContent=err;return false}const ok=await save("orders",null,{date:date.value,pharmacy:ph.value.trim(),item:item.one(),qty:+qty.value,price:+price.value,bonus:[bonus.one(),bonusOther.value.trim()].filter(x=>x&&x!=="بدون").join(" · "),store:store.one(),delivery:status.one()||"Pending",pharmacist:pn.value.trim(),area:"Hayaniyah"});if(ok){toast("انحفظت الطلبية");go({tab:"orders"})}return ok})}
+function doctorForm(){const d=view.editId?doc(view.editId):{};const specs=["Gynecology","IM","Pediatrics","General Surgery","ENT","Family Medicine","Dermatology","Neurology","Orthopedics","Ophthalmology","Psychiatry","Rheumatology","Gastroenterology","Endocrinology","Plastic surgery","Other"];
+const f={area:select(Object.keys(AREAS).map(k=>[k,AREAS[k][0]]),d.area||(AREAS[view.area]?view.area:"Hayaniyah")),name:input(d.name),ar:input(d.ar),spec:select(specs.map(x=>[x,sp(x)[1]+" "+sp(x)[0]]),d.spec||"IM"),cls:select(["A+","A","B+","B","C+","C"],d.cls,"—"),status:select(["Continuation","Advance"].map(x=>[x,ar(x)]),d.status,"—"),approach:select(["Both","Doctor","Pharmacy"].map(x=>[x,ar(x)]),d.approach,"—"),writing:select(["Not started","Considering","Started","Regular"].map(x=>[x,ar(x)]),d.writing,"—"),hospital:input(d.hospital),pharmacy:input(d.pharmacy),time:select(["3-5pm","5-7pm","7-9pm","9-11pm"].map(x=>[x,ar(x)]),d.time,"—"),phone:input(d.phone,"tel"),maps:input(d.maps,"url"),note:input(d.note)};f.name.required=true;
+const ok_=h("input",{type:"checkbox",id:"locok",style:"width:auto"}),locBox=h("div",{}),changed=()=>f.maps.value.trim()!==(d.maps||"")&&f.maps.value.trim()!=="";
+f.maps.oninput=()=>{const u=f.maps.value.trim(),c=coords(u);ok_.checked=false;locBox.replaceChildren(...(!changed()?[]:!/^https:\/\//.test(u)?[h("p",{class:"tag warn"},"الرابط لازم يبدي بـ https://")]:[h("p",{class:"mute"},c?"الإحداثيات: "+c:"رابط قصير: يفتح الموقع بس ما يدخل بالمسار."),link(u,"عاين الموقع","btn alt"),h("label",{for:"locok"},ok_," تأكدت إن هذا هو الموقع الصحيح")]))};
+const L={area:"المنطقة",name:"الاسم بالإنكليزي",ar:"الاسم بالعربي",spec:"الاختصاص",cls:"التصنيف",status:"حالة الصيدلية",approach:"طريقة العمل",writing:"حالة الكتابة",hospital:"المستشفى أو المجمع",pharmacy:"الصيدلية",time:"أفضل وقت",phone:"الهاتف",note:"ملاحظات",maps:"رابط الموقع (خرائط گوگل)"};
+const hp=pills(same(PLACES.slice(0,9)),{on:v=>{if(v)f.hospital.value=v}});return form(view.editId?"تعديل الطبيب":"طبيب جديد",Object.entries(f).map(([k,e])=>k==="hospital"?[field(L[k],"f-"+k,e),h("div",{style:"margin-top:8px"},hp.el)]:k==="maps"?[mapToggle(()=>f.maps.value,f.area.value,u=>{f.maps.value=u;f.maps.oninput()}),field(L[k],"f-"+k,e),locBox]:field(L[k],"f-"+k,e)),async()=>{const {id:_,...old}=d;const o={...old};if(changed()){if(!/^https:\/\//.test(f.maps.value.trim())||!ok_.checked){err="عاين الموقع وأشّر إنك متأكد منه قبل الحفظ.";document.getElementById("err").textContent=err;return false}o.locVerified=today()}for(const[k,e]of Object.entries(f))o[k]=e.value.trim();const id=view.editId||"n"+Date.now().toString(36);const ok=await save("doctors",id,o);if(ok){toast("انحفظ");go({tab:"doctors",id})}return ok})}
+function todayView(){const t=today(),f=followUps(),due=f.filter(v=>v.follow<=t),soon=f.filter(v=>v.follow>t).slice(0,6);const item=v=>{const d=doc(v.doctorId);const tag=h("span",{class:v.follow<=t?"tag warn":"tag"},v.follow);return d?docCard(d,tag):h("div",{class:"card"},h("b",{},v.who)," ",tag)};
+const stat=(n,l)=>h("div",{class:"card"},h("b",{},n),h("span",{class:"mute"},l));
+return [hero("home","شغل اليوم","الحيانية · "+t),h("div",{class:"stats"},stat(data.doctors.length,"طبيب"),stat(data.visits.length,"زيارة"),stat(due.length,"مستحقة")),h("button",{class:"btn wide",onclick:()=>go({tab:"visit",back:{tab:"today"}})},"＋ سجّل زيارة"),h("h2",{},"مستحقة"),due.length?due.map(item):h("p",{class:"mute"},"ماكو متابعات متأخرة."),h("h2",{},"القادمة"),soon.length?soon.map(item):h("p",{class:"mute"},"ماكو متابعات قادمة."),tools(),h("h2",{},"آخر الزيارات"),[...data.visits].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(visitCard)]}
+function doctorsView(){const area=view.area||"all",pool=area==="all"?data.doctors:inArea(area);const list=h("div",{}),search=h("input",{id:"q",type:"search",placeholder:"دوّر باسم الطبيب أو الصيدلية","aria-label":"بحث"});search.value=q;
+const draw=()=>{const s=q.trim().toLowerCase();const r=pool.filter(d=>(!spec||d.spec===spec)&&(!s||[d.name,d.ar,d.pharmacy,d.hospital].join(" ").toLowerCase().includes(s))).sort((a,b)=>a.name.localeCompare(b.name));list.replaceChildren(h("p",{class:"mute"},r.length+" طبيب"),...r.map(d=>docCard(d,d.time?h("span",{},""+ar(d.time)):null)))};search.oninput=()=>{q=search.value;draw()};
+const bar=h("div",{class:"row",style:"margin:10px 0"},["",...new Set(pool.map(d=>d.spec))].map(s=>h("button",{class:"chip","aria-pressed":String(spec===s),onclick:()=>{spec=s;render()}},s?sp(s)[1]+" "+sp(s)[0]:"الكل")));draw();
+return [area!=="all"?h("button",{class:"chip",onclick:()=>go({tab:"map"})},"رجوع للخارطة"):null,hero("users",area==="all"?"كل الأطباء":"أطباء "+areaName(area),pool.length+" طبيب"),search,bar,area!=="all"?placesBlock(pool):null,h("h2",{},"القائمة"),list,h("button",{class:"btn alt wide",onclick:()=>go({tab:"newdoc",area:view.area,back:{tab:"doctors",area:view.area}})},"＋ طبيب جديد")]}
+function profile(){const d=doc(view.id);if(!d)return doctorsView();const rows=[["الاختصاص",sp(d.spec)[0]],["التصنيف",d.cls],["المستشفى",d.hospital],["الصيدلية",d.pharmacy],["أفضل وقت",ar(d.time)],["حالة الصيدلية",ar(d.status)],["طريقة العمل",ar(d.approach)],["حالة الكتابة",ar(d.writing)],["نوع الطبيب",ar(d.type)],["نوع الدعم",ar(d.support)],["الهاتف",d.phone],["ملاحظات",d.note]].filter(r=>r[1]);
+return [h("button",{class:"chip",onclick:()=>go({tab:"doctors",area:d.area})},"رجوع لأطباء "+areaName(d.area)),h("div",{style:"text-align:center"},avatar(d.spec,true),h("h1",{},d.ar||d.name),h("div",{class:"mute",dir:"ltr"},d.name)),h("div",{class:"card"},rows.map(([k,v])=>h("div",{class:"row between"},h("span",{class:"mute"},k),h("span",{dir:"auto"},v))),directions(d),h("button",{class:"btn alt wide",onclick:()=>go({tab:"pick",id:d.id})},coords(d.maps)?"عدّل الموقع على الخارطة":"حدد الموقع على الخارطة")),h("button",{class:"btn wide",onclick:()=>go({tab:"visit",doctorId:d.id,back:{tab:"doctors",id:d.id}})},"＋ سجّل زيارة"),h("button",{class:"btn alt wide",onclick:()=>go({tab:"newdoc",editId:d.id,back:{tab:"doctors",id:d.id}})},"تعديل المعلومات"),h("h2",{},"تاريخ الزيارات"),visitsOf(d.id).length?visitsOf(d.id).map(visitCard):h("p",{class:"mute"},"بعد ماكو زيارات مسجلة.")]}
+const COL={"Good Night":"var(--s1)","ControlHep":"var(--s2)","VitaWomen":"var(--s3)","Digest":"var(--s4)","Other":"var(--mute)"};
+const DCOL={"Delivered":["var(--good)",""],"Pending":["var(--pend)",""],"Cancelled":["var(--bad)",""]};
+function sum(list,key,val){const m=new Map();for(const o of list){const k=key(o);m.set(k,(m.get(k)||0)+val(o))}return[...m]}
+function donut(title,rows){const all=rows.reduce((s,r)=>s+r[1],0);let at=0;const stops=rows.map(([,n,c])=>{const a=at;at+=n/(all||1)*100;return c+" "+a+"% "+Math.max(a,at-(rows.length>1?.8:0))+"%, var(--card) "+Math.max(a,at-(rows.length>1?.8:0))+"% "+at+"%"}).join(",");
+return h("div",{class:"card"},h("b",{},title),all?h("div",{class:"row",style:"gap:18px;margin-top:8px"},h("div",{class:"donut",style:"background:conic-gradient("+stops+")","aria-hidden":"true"},h("i",{},money(all))),h("div",{},rows.map(([l,n,c])=>h("div",{title:Math.round(n/all*100)+"%"},h("span",{class:"dot",style:"background:"+c}),l+": "+money(n)+" ("+Math.round(n/all*100)+"%)")))):h("p",{class:"mute"},"ماكو بيانات بعد."))}
+function bars(title,rows,unit){const max=Math.max(1,...rows.map(r=>r[1]));return h("div",{class:"card"},h("b",{},title),rows.length?rows.map(([l,n,c])=>h("div",{style:"margin-top:10px",title:l+": "+money(n)+unit},h("div",{class:"row between"},h("span",{},l),h("span",{},money(n)+unit)),h("div",{class:"track"},h("div",{class:"fill",style:"width:"+n/max*100+"%;background:"+c})))):h("p",{class:"mute"},"ماكو بيانات بعد."))}
+function ordersView(){const all=data.orders,live=all.filter(o=>o.delivery!=="Cancelled"),money_=o=>o.qty*o.price;
+const value=live.reduce((s,o)=>s+money_(o),0),packs=live.reduce((s,o)=>s+o.qty,0),done=live.filter(o=>o.delivery==="Delivered").reduce((s,o)=>s+money_(o),0);
+const tile=(i,n,l)=>h("div",{class:"card"},h("span",{},l),h("b",{},n));
+const byItem=Object.keys(PRODUCTS).map(p=>[p,live.filter(o=>o.item===p).reduce((s,o)=>s+money_(o),0),COL[p]]).filter(r=>r[1]);
+const byStatus=Object.entries(DEL).map(([k,l])=>[DCOL[k][1]+" "+l,all.filter(o=>o.delivery===k).length,DCOL[k][0]]).filter(r=>r[1]);
+return [hero("box","الطلبيات","المبيعات والتسليم والبونص"),
+h("div",{class:"tiles"},tile("",money(value),"قيمة الطلبيات د.ع"),tile("",money(packs),"عدد العلب"),tile("",money(done),"المُسلّم د.ع"),tile("",money(value-done),"قيد التسليم د.ع")),
+h("button",{class:"btn wide",onclick:()=>go({tab:"order",back:{tab:"orders"}})},"＋ طلبية جديدة"),
+h("h2",{},"الرسوم"),
+donut("المبيعات حسب المنتج (د.ع)",byItem),
+donut("حالة التسليم (عدد الطلبيات)",byStatus),
+bars("العلب حسب البونص",sum(live,o=>o.bonus||"بدون بونص",o=>o.qty).map(r=>[...r,"var(--s1)"])," علبة"),
+bars("المبيعات حسب المذخر",sum(live,o=>o.store||"—",money_).map(r=>[...r,"var(--s1)"])," د.ع"),
+h("h2",{},"السجل"),[...all].sort((a,b)=>b.date.localeCompare(a.date)).map(o=>{const st=pills(Object.entries(DEL).map(([k,l])=>[k,DCOL[k][1]+" "+l]),{value:o.delivery,on:v=>{if(v&&v!==o.delivery){const{id,...rest}=o;save("orders",id,{...rest,delivery:v})}}});return h("div",{class:"card"},h("div",{class:"row between"},h("b",{},""+o.pharmacy),h("span",{class:"mute"},o.date)),h("div",{},h("span",{dir:"ltr"},o.item)," · "+o.qty+" علبة × "+money(o.price)),h("b",{},money(money_(o))+" د.ع"),h("div",{class:"mute"},[o.bonus&&""+o.bonus,o.store,o.pharmacist].filter(Boolean).join(" · ")),st.el)})]}
+const isForm=()=>["visit","order","newdoc","pick"].includes(view.tab);
+function render(){const v=view.tab==="visit"?visitForm():view.tab==="order"?orderForm():view.tab==="newdoc"?doctorForm():view.tab==="orders"?ordersView():view.tab==="map"?mapView():view.tab==="pick"?pickView():view.tab==="doctors"?(view.id?profile():doctorsView()):todayView();app.replaceChildren(...v.flat(3).filter(Boolean));
+document.getElementById("nav").replaceChildren(...[["today","اليوم","home"],["map","الخارطة","map"],["doctors","الأطباء","users"],["orders","الطلبيات","box"]].map(([t,l,i])=>h("button",{"aria-current":view.tab===t?"page":null,onclick:()=>go({tab:t})},h("span",{},icon(i)),l)))}
+/* backup, restore, login */
+const fail=(...k)=>{app.replaceChildren(...k);document.getElementById("nav").replaceChildren()};
+function exportData(){const out={};for(const c of Object.keys(data))out[c]=Object.fromEntries(data[c].map(({id,...r})=>[id,r]));const a=h("a",{href:URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"})),download:"basra-backup-"+today()+".json"});document.body.append(a);a.click();a.remove()}
+async function importData(file){try{const j=JSON.parse(await file.text());let n=0;for(const c of Object.keys(data))for(const[id,d]of Object.entries(j[c]||{})){if(data[c].some(x=>x.id===id))continue;db.collection(c).doc(id).set(d);n++}toast(n?"انضاف "+n+" سجل":"ماكو سجلات جديدة")}catch(e){toast("الملف مو صحيح")}}
+function tools(){const f=h("input",{type:"file",accept:".json,application/json",id:"imp"});f.onchange=()=>f.files[0]&&importData(f.files[0]);
+return h("fieldset",{},h("legend",{},"البيانات"),h("label",{for:"imp"},"استيراد ملف (يضيف الجديد بس، ما يمسح ولا يبدّل)"),f,h("button",{type:"button",class:"btn alt wide",onclick:exportData},"نزّل نسخة احتياطية"),h("button",{type:"button",class:"chip",style:"margin-top:10px",onclick:()=>firebase.auth().signOut().then(()=>location.reload())},"تسجيل خروج"))}
+function setup(){const t=h("textarea",{rows:9,id:"cfg",dir:"ltr",placeholder:"const firebaseConfig = { apiKey: ..., }"});
+fail(hero("home","إعداد أول مرة"),h("label",{for:"cfg"},"الصق إعدادات Firebase هنا"),t,h("button",{class:"btn wide",onclick:()=>{const c={};for(const k of["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId"]){const m=new RegExp(k+"[\"']?\\s*:\\s*[\"']([^\"']+)").exec(t.value);if(m)c[k]=m[1]}if(!c.apiKey||!c.projectId){toast("ما لگيت apiKey و projectId بالنص");return}localStorage.setItem("fbcfg",JSON.stringify(c));location.reload()}},"حفظ"))}
+function login(){const e=input("","email"),p=input("","password"),msg=h("p",{class:"tag warn",role:"alert"});
+fail(hero("home","تسجيل الدخول"),h("form",{onsubmit:async ev=>{ev.preventDefault();try{await firebase.auth().signInWithEmailAndPassword(e.value.trim(),p.value)}catch(x){msg.textContent="ما گدرت أدخل: "+(x.code||x.message)}}},field("الإيميل","em",e),field("كلمة السر","pw",p),h("button",{class:"btn wide",type:"submit"},"دخول"),msg),h("button",{class:"chip",onclick:()=>{localStorage.removeItem("fbcfg");location.reload()}},"غيّر إعدادات Firebase"))}
+function start(uid){const fs=firebase.firestore();
+/* writes are not awaited: offline they are queued and sent later */
+db={collection:c=>{const col=fs.collection("users/"+uid+"/"+c);return{doc:id=>({set:o=>{col.doc(id).set(o).catch(()=>toast("ما انحفظ بالسيرفر. تأكد من قواعد Firebase."));return Promise.resolve()}}),onSnapshot:(ok,bad)=>col.onSnapshot(ok,bad)}}};
+for(const col of Object.keys(data))db.collection(col).onSnapshot(s=>{data[col]=s.docs.map(x=>({...x.data(),id:x.id}));ready[col]=1;if(Object.keys(ready).length===3&&!isForm()&&document.activeElement?.id!=="q")render()},()=>fail(h("p",{},"ما گدرت أقرا البيانات. تأكد من قواعد Firestore.")))}
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+if(!window.firebase)fail(h("p",{},"ما تحمّل Firebase. أول تشغيل يحتاج إنترنت."));else{const cfg=JSON.parse(localStorage.getItem("fbcfg")||"null");if(!cfg)setup();else{firebase.initializeApp(cfg);firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{});firebase.auth().onAuthStateChanged(u=>u?start(u.uid):login())}}
+</script>
+</body>
+</html>
